@@ -1,0 +1,277 @@
+/* ============================================= */
+/* == CSS for StrategiModule (Design v3) == */
+/* ============================================= */
+
+    /* --- 1. Scrollytelling --- */
+    .scrollytelling-container {
+        display: flex;
+        flex-direction: column; /* Ubah ke kolom untuk mobile-first */
+        gap: 2rem;
+    }
+
+    .scrollytelling-graphic-container {
+        flex: 1;
+        position: relative;
+        min-height: 40vh; /* Tinggi minimum untuk grafik di mobile */
+    }
+
+    .sticky-graphic {
+        position: sticky;
+        top: 120px; /* Jarak dari atas (sesuaikan) */
+        height: 50vh; /* Tinggi area grafik */
+        background-color: #F1F5F9; /* Warna abu-abu muda */
+        border: 1px solid #E2E8F0; /* Border abu-abu */
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 1rem;
+        transition: all 0.4s ease-in-out; /* Transisi untuk highlight */
+    }
+
+    .scrollytelling-narrative {
+        flex: 1;
+    }
+
+    .scrollytelling-step {
+        padding: 1rem 0;
+        min-height: 40vh; /* Tinggi minimum per langkah (sesuaikan) */
+        opacity: 0.3; /* Mulai transparan */
+        transition: opacity 0.5s ease-in-out;
+        border-left: 3px solid transparent;
+        padding-left: 1rem;
+    }
+
+    .scrollytelling-step.is-visible {
+        opacity: 1;
+        border-left-color: #D4AF37; /* brand-accent */
+    }
+
+    .scrollytelling-step p {
+        font-size: 1.25rem;
+        line-height: 1.8;
+        font-weight: 500;
+        color: #0A2342; /* brand-dark */
+    }
+
+    /* Tata letak desktop untuk Scrollytelling */
+    @media (min-width: 768px) {
+        .scrollytelling-container {
+            flex-direction: row; /* Kembali ke baris di desktop */
+        }
+        .sticky-graphic {
+            height: 60vh; /* Lebih tinggi di desktop */
+        }
+        .scrollytelling-step {
+            min-height: 50vh;
+        }
+    }
+
+
+    /* --- 1b. CSS untuk "Filter Metaphor" --- */
+    .graphic-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.3s ease;
+    }
+    .graphic-icon {
+        font-size: 4rem;
+        line-height: 1;
+        transition: transform 0.3s ease;
+    }
+    .graphic-text {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #0A2342; /* brand-dark */
+        margin-top: 1rem;
+    }
+
+    /* Gaya berdasarkan state highlight */
+    .sticky-graphic[data-highlight="default"] {
+        background-color: #F1F5F9; /* bg-slate-100 */
+        border-color: #E2E8F0; /* border-slate-200 */
+    }
+    .sticky-graphic[data-highlight="active"] {
+        background-color: #EFF6FF; /* bg-blue-50 */
+        border-color: #BFDBFE; /* border-blue-200 */
+    }
+    .sticky-graphic[data-highlight="active"] .graphic-icon {
+        transform: scale(1.1);
+    }
+
+    .sticky-graphic[data-highlight="passive"] {
+        background-color: #F0FDF4; /* bg-green-50 */
+        border-color: #BBF7D0; /* border-green-200 */
+    }
+
+    .sticky-graphic[data-highlight="compliance"] {
+        background-color: #FEFCE8; /* bg-yellow-50 */
+        border-color: #FDE68A; /* border-yellow-200 */
+    }
+    .sticky-graphic[data-highlight="compliance"] .graphic-icon {
+        transform: rotate(-5deg) scale(1.2);
+    }
+
+
+    /* --- 2. Sliding Panels --- */
+    .sliding-panels-container {
+        display: flex;
+        width: 100%;
+        height: 70vh;
+        overflow: hidden;
+        position: relative;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        border: 1px solid #E2E8F0; /* Border abu-abu */
+    }
+
+    .panel {
+        width: 50%;
+        height: 100%;
+        transition: width 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        position: relative;
+        overflow-y: hidden; /* Sembunyikan scroll di pilar */
+    }
+
+    .panel-pillar-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        padding: 2rem;
+        text-align: center;
+        cursor: pointer;
+        transition: opacity 0.3s ease;
+    }
+
+    .panel-dashboard-content {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease 0.3s, visibility 0s ease 0.6s;
+        background-color: white;
+        overflow-y: auto; /* Aktifkan scroll HANYA di dashboard */
+        z-index: 10;
+    }
+
+    .panel-close-btn {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        font-size: 2.5rem;
+        line-height: 1;
+        background: none;
+        border: none;
+        color: #999;
+        cursor: pointer;
+        z-index: 20;
+        padding: 0;
+    }
+    .panel-close-btn:hover {
+        color: #333;
+    }
+
+    /* State: Saat panel aktif/melebar */
+    .sliding-panels-container.panel-active .panel.expanded {
+        width: 90%;
+        cursor: default;
+        z-index: 5;
+        overflow-y: auto; /* Aktifkan scroll di panel yang melebar */
+    }
+
+    .sliding-panels-container.panel-active .panel.shrunk {
+        width: 10%;
+        cursor: pointer;
+        overflow-y: hidden; /* Sembunyikan scroll di panel yang mengecil */
+    }
+
+    .sliding-panels-container.panel-active .panel.expanded .panel-pillar-content {
+        opacity: 0;
+        pointer-events: none;
+    }
+    .sliding-panels-container.panel-active .panel.shrunk .panel-pillar-content {
+       opacity: 0.3;
+    }
+
+    .sliding-panels-container.panel-active .panel.expanded .panel-dashboard-content {
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0.3s;
+    }
+    .sliding-panels-container.panel-active .panel.shrunk .panel-dashboard-content {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    /* Tombol Explore */
+    .explore-btn {
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 0.75rem 1.5rem;
+        background-color: #D4AF37; /* brand-accent */
+        color: #0A2342; /* brand-dark */
+        border-radius: 9999px; /* Pill shape */
+        font-weight: 600;
+        transition: all 0.2s ease;
+        border: none;
+        cursor: pointer;
+    }
+    .explore-btn:hover {
+        background-color: #0A2342; /* brand-dark */
+        color: #FFFFFF; /* Putih */
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    /* Penyesuaian Mobile untuk Panel */
+    @media (max-width: 768px) {
+        .sliding-panels-container {
+            flex-direction: column;
+            height: auto; /* Tinggi otomatis di mobile */
+            min-height: 70vh;
+        }
+        .panel {
+            width: 100%; /* Lebar penuh di mobile */
+            height: 50%; /* Tinggi 50% per panel */
+            min-height: 35vh;
+        }
+        .sliding-panels-container.panel-active .panel.expanded {
+            width: 100%;
+            height: 90%; /* Ambil 90% tinggi saat aktif */
+            position: absolute;
+            top: 0;
+        }
+        .sliding-panels-container.panel-active .panel.shrunk {
+            width: 100%;
+            height: 10%; /* Sisakan 10% tinggi */
+            position: absolute;
+            bottom: 0;
+        }
+        .panel-pillar-content {
+            padding: 1rem; /* Padding lebih kecil */
+        }
+        .panel-pillar-content h3 {
+            font-size: 1.5rem; /* Font lebih kecil */
+        }
+    }
+
+    /* GAYA UMUM DARI BERANDA (JIKA ANDA MEMBUTUHKANNYA) */
+    /* Pastikan Anda memiliki warna-warna ini di :root atau config Anda */
+    :root {
+        --brand-dark: #0A2342;
+        --brand-accent: #D4AF37;
+        --brand-light: #FDFBF5; /* Latar belakang kuning sangat muda */
+    }
+    .text-brand-dark { color: var(--brand-dark); }
+    .text-brand-accent { color: var(--brand-accent); }
+    .bg-brand-light { background-color: var(--brand-light); }
+    .border-brand-accent { border-color: var(--brand-accent); }
+    .text-brand-secondary { color: #5B6B7F; } /* Abu-abu kebiruan */
